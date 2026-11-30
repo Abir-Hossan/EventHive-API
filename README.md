@@ -6,7 +6,7 @@ EventHive is a REST API for publishing events and reserving tickets. Organizers 
 
 Node.js 22 or 24 LTS, TypeScript in strict mode, Express 5, PostgreSQL through the native pg Pool, Zod, bcrypt, and jsonwebtoken.
 
-Requests go through route middleware and a controller. The service applies ownership and inventory rules, and the repository runs parameterized SQL. The database has three application tables, **users**, **events**, and **bookings**. Booking, cancellation, capacity updates, and event deletion acquire the event row lock before modifying inventory or checking for confirmed tickets. The same PostgreSQL client executes each statement in a transaction. Booking totals use PostgreSQL decimal arithmetic and remain fixed after the booking is created. [PostgreSQL row locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS) · [node-postgres transactions](https://node-postgres.com/features/transactions)
+Requests go through route middleware and a controller. The service applies ownership and inventory rules, and the repository runs parameterized SQL. The database has three application tables: **users**, **events**, and **bookings**. Booking, cancellation, capacity updates, and event deletion acquire the event row lock before modifying inventory or checking for confirmed tickets. The same PostgreSQL client executes each statement in a transaction. Booking totals use PostgreSQL decimal arithmetic and remain fixed after the booking is created. [PostgreSQL row locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS) · [node-postgres transactions](https://node-postgres.com/features/transactions)
 
 | Path | Purpose |
 | --- | --- |
@@ -49,7 +49,7 @@ After the initial install generates package-lock.json, commit it with the projec
 
 ## API contract
 
-Base path **/api/v1**. Send JSON with the Content-Type application/json header. Protected routes accept either **Authorization: Bearer <token>** or **Authorization: <token>**. Successful requests return a JSON object with success, message, and data. Dates use ISO 8601. Monetary response values use two-decimal strings to preserve PostgreSQL numeric precision. The price in an event request is a JSON number. IDs and quantities are positive PostgreSQL 32-bit integers.
+Base path **/api/v1**. Send JSON with the Content-Type: application/json header. Protected routes accept either ** Authorisation: Bearer <token>** or ** Authorisation: <token>**. Successful requests return a JSON object with success, message, and data. Dates use ISO 8601. Monetary response values use two-decimal strings to preserve PostgreSQL numeric precision. The price in an event request is a JSON number. IDs and quantities are positive PostgreSQL 32-bit integers.
 
 | Method and path | Access | Success | Error statuses |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Base path **/api/v1**. Send JSON with the Content-Type application/json header. 
 | POST /api/v1/auth/login | Public | 200, token and user summary | 400, 401 |
 | POST /api/v1/events | Organizer | 201, event with initial available seats | 400, 401, 403 |
 | GET /api/v1/events | Public | 200, event array ordered newest first | 400 |
-| GET /api/v1/events/:id | Public | 200, event with organizer ID, name, and email nested under organizer | 400, 404 |
+| GET /api/v1/events/:id | Public | 200, event with organiser ID, name, and email nested under organiser | 400, 404 |
 | PATCH /api/v1/events/:id | Owning organizer | 200, updated event | 400, 401, 403, 404 |
 | DELETE /api/v1/events/:id | Owning organizer | 200, data null | 400, 401, 403, 404 |
 | POST /api/v1/bookings | Authenticated attendee or organizer | 201, confirmed booking | 400, 401, 403, 404 |
@@ -72,7 +72,7 @@ Every success response contains `success: true`, `message`, and `data`. The foll
 | POST /api/v1/auth/login | Login successful | `token` and `user` with `id`, `name`, `email`, `role` |
 | POST /api/v1/events | Event created successfully | Event record |
 | GET /api/v1/events | Events retrieved successfully | Array of event records |
-| GET /api/v1/events/:id | Event retrieved successfully | Event record and nested `organizer` with `id`, `name`, `email` |
+| GET /api/v1/events/:id | Event retrieved successfully | Event record and nested `organiser` with `id`, `name`, `email` |
 | PATCH /api/v1/events/:id | Event updated successfully | Event record |
 | DELETE /api/v1/events/:id | Event deleted successfully | `null` |
 | POST /api/v1/bookings | Tickets booked successfully | Confirmed booking record |
@@ -83,10 +83,10 @@ Event and booking record fields are shown in the creation examples below. Timest
 
 ### Signup and login
 
-Signup accepts name, email, password, and an optional role of attendee or organizer. The default is attendee. Login accepts email and password.
+Signup accepts name, email, password, and an optional role of attendee or organiser. The default is attendee. Login accepts email and password.
 
 ~~~json
-{"name":"Sarah Connor","email":"sarah@eventhive.com","password":"securePassword123","role":"organizer"}
+{"name":"Sarah Connor","email":"sarah@eventhive.com","password":"securePassword123","role":"organiser"}
 ~~~
 
 ~~~json
@@ -99,7 +99,7 @@ Signup accepts name, email, password, and an optional role of attendee or organi
   "message": "Login successful",
   "data": {
     "token": "<JWT>",
-    "user": {"id":1,"name":"Sarah Connor","email":"sarah@eventhive.com","role":"organizer"}
+    "user": {"id":1,"name":"Sarah Connor","email":"sarah@eventhive.com","role":"organiser"}
   }
 }
 ~~~
@@ -197,7 +197,9 @@ After deployment, make a GET request to /api/v1/events to verify both the public
 | Submission resource | Status |
 | --- | --- |
 | GitHub repository | [Abir-Hossan/EventHive-API](https://github.com/Abir-Hossan/EventHive-API) |
-| Live deployment URL | Pending deployment and verification |
+| Live deployment URL | https://eventhive-api-nbje.onrender.com |
+| API testing URL | https://eventhive-api-nbje.onrender.com/api/v1/events |
 | Interview video URL | Pending recording and upload |
+
 
 If the remote is still empty, initialize the working directory with git init -b main, add the verified source and lockfile, and create a meaningful initial commit. Set origin to the GitHub repository link above, verify the branch and remote, then publish with git push -u origin main.
