@@ -2,7 +2,9 @@
   "name": "eventhive-api",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": "^22.0.0 || ^24.0.0" },
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
@@ -26,10 +28,11 @@
     "@types/node": "^22.18.0",
     "@types/pg": "^8.15.5",
     "@types/supertest": "^6.0.3",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^9.39.0",
     "supertest": "^7.1.4",
     "tsx": "^4.20.0",
-    "typescript": "^5.9.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.48.0",
     "vitest": "^3.2.4"
   }
