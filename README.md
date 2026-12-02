@@ -199,7 +199,7 @@ After deployment, make a GET request to /api/v1/events to verify both the public
 | GitHub repository | [Abir-Hossan/EventHive-API](https://github.com/Abir-Hossan/EventHive-API) |
 | Live deployment URL | https://eventhive-api-nbje.onrender.com |
 | API testing URL | https://eventhive-api-nbje.onrender.com/api/v1/events |
-| Interview video URL | Pending recording and upload |
+| Interview video URL | https://drive.google.com/drive/folders/1TQD6ycC7nAeGic-PdwgmZVBwUMP-dqV2?usp=sharing |
 
 
 If the remote is still empty, initialize the working directory with git init -b main, add the verified source and lockfile, and create a meaningful initial commit. Set origin to the GitHub repository link above, verify the branch and remote, then publish with git push -u origin main.
